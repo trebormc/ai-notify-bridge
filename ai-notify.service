@@ -1,0 +1,13 @@
+[Unit]
+Description=AI Notify Bridge — Desktop notifications for DDEV AI containers
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/ai-notify-bridge.py 5454
+Restart=on-failure
+RestartSec=5
+Environment=DISPLAY=:0
+
+[Install]
+WantedBy=default.target
